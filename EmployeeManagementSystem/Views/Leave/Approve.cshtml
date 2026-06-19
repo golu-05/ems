@@ -1,0 +1,12 @@
+@model IEnumerable<Leave>
+@inject IEmployeeRepository Repo
+@{ ViewData["Title"] = "Leave Approvals"; }
+<section class="panel-card">
+    <table class="table"><thead><tr><th>Employee</th><th>Dates</th><th>Type</th><th>Reason</th><th></th></tr></thead><tbody>
+    @foreach (var item in Model)
+    {
+        var employee = Repo.Employees.First(x => x.EmpID == item.EmpID);
+        <tr><td>@employee.FullName</td><td>@item.FromDate.ToString("yyyy-MM-dd") - @item.ToDate.ToString("yyyy-MM-dd")</td><td>@item.LeaveType</td><td>@item.Reason</td><td class="text-right"><a asp-action="Review" asp-route-id="@item.LeaveID" asp-route-status="@LeaveStatus.Approved">Approve</a> | <a asp-action="Review" asp-route-id="@item.LeaveID" asp-route-status="@LeaveStatus.Rejected">Reject</a></td></tr>
+    }
+    </tbody></table>
+</section>

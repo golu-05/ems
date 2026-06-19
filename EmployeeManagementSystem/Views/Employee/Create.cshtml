@@ -1,0 +1,12 @@
+@model Employee
+@{
+    ViewData["Title"] = "Add Employee";
+}
+<section class="panel-card">
+    <form asp-action="Create" method="post">
+        @await Html.PartialAsync("_EmployeeForm", Model)
+        <button class="btn btn-primary" type="submit">Save</button>
+        <a class="btn btn-default" asp-action="Index">Cancel</a>
+    </form>
+</section>
+@section Scripts { @await Html.PartialAsync("_ValidationScriptsPartial") }

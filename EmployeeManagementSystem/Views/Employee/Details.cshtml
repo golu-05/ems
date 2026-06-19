@@ -1,0 +1,15 @@
+@model Employee
+@inject IEmployeeRepository Repo
+@{
+    ViewData["Title"] = "Employee Profile";
+}
+<section class="panel-card">
+    <h3>@Model.FullName</h3>
+    <p class="muted">@Repo.Designations.First(x => x.DesigID == Model.DesigID).DesigName, @Repo.Departments.First(x => x.DeptID == Model.DeptID).DeptName</p>
+    <table class="table">
+        <tr><th>Email</th><td>@Model.Email</td><th>Phone</th><td>@Model.Phone</td></tr>
+        <tr><th>DOB</th><td>@Model.DOB.ToString("yyyy-MM-dd")</td><th>Gender</th><td>@Model.Gender</td></tr>
+        <tr><th>Joining Date</th><td>@Model.JoiningDate.ToString("yyyy-MM-dd")</td><th>Status</th><td>@(Model.IsActive ? "Active" : "Inactive")</td></tr>
+    </table>
+    <a class="btn btn-default" asp-action="Index">Back</a>
+</section>

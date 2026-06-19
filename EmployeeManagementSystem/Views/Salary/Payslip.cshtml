@@ -1,0 +1,18 @@
+@model Salary
+@inject IEmployeeRepository Repo
+@{ 
+    var employee = Repo.Employees.First(x => x.EmpID == Model.EmpID);
+    ViewData["Title"] = "Payslip";
+}
+<section class="panel-card">
+    <h3>Payslip - @Model.Month/@Model.Year</h3>
+    <p class="muted">@employee.FullName</p>
+    <table class="table">
+        <tr><th>Basic</th><td>@Model.Basic.ToString("C0")</td></tr>
+        <tr><th>Allowances</th><td>@Model.Allowances.ToString("C0")</td></tr>
+        <tr><th>Deductions</th><td>@Model.Deductions.ToString("C0")</td></tr>
+        <tr><th>Net Pay</th><td><strong>@Model.NetPay.ToString("C0")</strong></td></tr>
+    </table>
+    <button class="btn btn-default" onclick="window.print()">Print</button>
+    <a class="btn btn-default" asp-action="Index">Back</a>
+</section>

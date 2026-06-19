@@ -1,0 +1,13 @@
+@model IEnumerable<Salary>
+@inject IEmployeeRepository Repo
+@{ ViewData["Title"] = "Salary"; }
+<section class="panel-card">
+    <div class="toolbar"><h3>Payslips</h3>@if (User.IsInRole("Admin")) { <a class="btn btn-primary" asp-action="Generate">Generate Salary</a> }</div>
+    <table class="table"><thead><tr><th>Employee</th><th>Month</th><th>Basic</th><th>Allowances</th><th>Deductions</th><th>Net Pay</th><th></th></tr></thead><tbody>
+    @foreach (var item in Model)
+    {
+        var employee = Repo.Employees.First(x => x.EmpID == item.EmpID);
+        <tr><td>@employee.FullName</td><td>@item.Month/@item.Year</td><td>@item.Basic.ToString("C0")</td><td>@item.Allowances.ToString("C0")</td><td>@item.Deductions.ToString("C0")</td><td><strong>@item.NetPay.ToString("C0")</strong></td><td class="text-right"><a asp-action="Payslip" asp-route-id="@item.SalaryID">View</a></td></tr>
+    }
+    </tbody></table>
+</section>

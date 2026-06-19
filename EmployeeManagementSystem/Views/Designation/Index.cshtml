@@ -1,0 +1,8 @@
+@model IEnumerable<Designation>
+@{ ViewData["Title"] = "Designations"; }
+<section class="panel-card">
+    <div class="toolbar"><h3>Designations</h3><a class="btn btn-primary" asp-action="Create">Add Designation</a></div>
+    <table class="table"><thead><tr><th>Name</th><th>Level</th><th></th></tr></thead><tbody>
+    @foreach (var item in Model) { <tr><td>@item.DesigName</td><td>@item.Level</td><td class="text-right"><a asp-action="Edit" asp-route-id="@item.DesigID">Edit</a></td></tr> }
+    </tbody></table>
+</section>

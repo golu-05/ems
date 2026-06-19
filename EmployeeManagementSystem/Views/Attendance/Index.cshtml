@@ -1,0 +1,13 @@
+@model IEnumerable<Attendance>
+@inject IEmployeeRepository Repo
+@{ ViewData["Title"] = "Attendance"; }
+<section class="panel-card">
+    <div class="toolbar"><h3>Attendance History</h3><a class="btn btn-primary" asp-action="Mark">Mark Attendance</a></div>
+    <table class="table"><thead><tr><th>Date</th><th>Employee</th><th>Check In</th><th>Check Out</th><th>Status</th></tr></thead><tbody>
+    @foreach (var item in Model)
+    {
+        var employee = Repo.Employees.First(x => x.EmpID == item.EmpID);
+        <tr><td>@item.Date.ToString("yyyy-MM-dd")</td><td>@employee.FullName</td><td>@(item.CheckIn?.ToString("HH:mm") ?? "-")</td><td>@(item.CheckOut?.ToString("HH:mm") ?? "-")</td><td><span class="status ok">@item.Status</span></td></tr>
+    }
+    </tbody></table>
+</section>

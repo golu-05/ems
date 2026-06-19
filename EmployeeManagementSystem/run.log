@@ -1,0 +1,29 @@
+Using launch settings from C:\Users\DELL\Documents\Codex\2026-06-17\files-mentioned-by-the-user-stitch\work\EmployeeManagementSystem\Properties\launchSettings.json...
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[0]
+      User profile is available. Using 'C:\Users\DELL\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[58]
+      Creating key {98a794b1-d2bb-41e8-8685-9d509c0d73ca} with creation date 2026-06-17 05:36:52Z, activation date 2026-06-17 05:36:52Z, and expiration date 2026-09-15 05:36:52Z.
+info: Microsoft.AspNetCore.DataProtection.Repositories.FileSystemXmlRepository[39]
+      Writing data to file 'C:\Users\DELL\AppData\Local\ASP.NET\DataProtection-Keys\key-98a794b1-d2bb-41e8-8685-9d509c0d73ca.xml'.
+Hosting environment: Development
+Content root path: C:\Users\DELL\Documents\Codex\2026-06-17\files-mentioned-by-the-user-stitch\work\EmployeeManagementSystem
+Now listening on: http://localhost:5127
+Application started. Press Ctrl+C to shut down.
+info: Microsoft.AspNetCore.Hosting.Internal.WebHost[1]
+      Request starting HTTP/1.1 GET http://localhost:5127/Account/Login  
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: Microsoft.AspNetCore.Mvc.Internal.ControllerActionInvoker[3]
+      Route matched with {action = "Login", controller = "Account"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Login() on controller EmployeeManagementSystem.Controllers.AccountController (EmployeeManagementSystem).
+info: Microsoft.AspNetCore.Mvc.Internal.ControllerActionInvoker[1]
+      Executing action method EmployeeManagementSystem.Controllers.AccountController.Login (EmployeeManagementSystem) - Validation state: Valid
+info: Microsoft.AspNetCore.Mvc.Internal.ControllerActionInvoker[2]
+      Executed action method EmployeeManagementSystem.Controllers.AccountController.Login (EmployeeManagementSystem), returned result Microsoft.AspNetCore.Mvc.ViewResult in 0.7335ms.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[1]
+      Executing ViewResult, running view Login.
+info: Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor[4]
+      Executed ViewResult - view Login executed in 192.385ms.
+info: Microsoft.AspNetCore.Mvc.Internal.ControllerActionInvoker[2]
+      Executed action EmployeeManagementSystem.Controllers.AccountController.Login (EmployeeManagementSystem) in 240.9342ms
+info: Microsoft.AspNetCore.Hosting.Internal.WebHost[2]
+      Request finished in 531.2563ms 200 text/html; charset=utf-8

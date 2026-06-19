@@ -1,0 +1,4 @@
+@model Designation
+@{ ViewData["Title"] = "Add Designation"; }
+<section class="panel-card"><form asp-action="Create" method="post">@await Html.PartialAsync("_DesignationForm", Model)<button class="btn btn-primary">Save</button> <a class="btn btn-default" asp-action="Index">Cancel</a></form></section>
+@section Scripts { @await Html.PartialAsync("_ValidationScriptsPartial") }

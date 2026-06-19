@@ -1,0 +1,33 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<section class="metric-grid">
+    <div class="panel-card"><span class="muted">Active employees</span><div class="metric-value">@Model.ActiveEmployees</div></div>
+    <div class="panel-card"><span class="muted">Departments</span><div class="metric-value">@Model.Departments</div></div>
+    <div class="panel-card"><span class="muted">Pending leaves</span><div class="metric-value">@Model.PendingLeaves</div></div>
+    <div class="panel-card"><span class="muted">Monthly payroll</span><div class="metric-value">@Model.MonthlyPayroll.ToString("C0")</div></div>
+</section>
+<section class="panel-card">
+    <div class="toolbar">
+        <h3>Recent Employees</h3>
+        @if (User.IsInRole("Admin"))
+        {
+            <a class="btn btn-primary" asp-controller="Employee" asp-action="Create">Add Employee</a>
+        }
+    </div>
+    <table class="table">
+        <thead><tr><th>Name</th><th>Email</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var employee in Model.RecentEmployees)
+        {
+            <tr>
+                <td>@employee.FullName</td>
+                <td>@employee.Email</td>
+                <td><span class="status @(employee.IsActive ? "ok" : "bad")">@(employee.IsActive ? "Active" : "Inactive")</span></td>
+                <td class="text-right"><a asp-controller="Employee" asp-action="Details" asp-route-id="@employee.EmpID">View</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>

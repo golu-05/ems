@@ -1,0 +1,17 @@
+@model Salary
+@{ ViewData["Title"] = "Generate Salary"; }
+<section class="panel-card">
+    <form asp-action="Generate" method="post">
+        <div class="row">
+            <div class="col-sm-4 form-group"><label asp-for="EmpID">Employee</label><select asp-for="EmpID" asp-items="ViewBag.Employees" class="form-control"></select></div>
+            <div class="col-sm-2 form-group"><label asp-for="Month"></label><input asp-for="Month" class="form-control" /></div>
+            <div class="col-sm-2 form-group"><label asp-for="Year"></label><input asp-for="Year" class="form-control" /></div>
+            <div class="col-sm-4"></div>
+            <div class="col-sm-4 form-group"><label asp-for="Basic"></label><input asp-for="Basic" class="form-control" /></div>
+            <div class="col-sm-4 form-group"><label asp-for="Allowances"></label><input asp-for="Allowances" class="form-control" /></div>
+            <div class="col-sm-4 form-group"><label asp-for="Deductions"></label><input asp-for="Deductions" class="form-control" /></div>
+        </div>
+        <button class="btn btn-primary">Generate</button>
+        <a class="btn btn-default" asp-action="Index">Cancel</a>
+    </form>
+</section>

@@ -1,0 +1,43 @@
+@model IEnumerable<Employee>
+@inject IEmployeeRepository Repo
+@{
+    ViewData["Title"] = "Employees";
+}
+<section class="panel-card">
+    <div class="toolbar">
+        <form method="get" class="form-inline">
+            <input name="search" class="form-control" placeholder="Search employees" />
+            <button class="btn btn-default" type="submit">Search</button>
+        </form>
+        <div>
+            @if (User.IsInRole("Admin"))
+            {
+                <a class="btn btn-default" asp-controller="Reports" asp-action="EmployeesCsv">Export CSV</a>
+                <a class="btn btn-primary" asp-action="Create">Add Employee</a>
+            }
+        </div>
+    </div>
+    <table class="table">
+        <thead><tr><th>Name</th><th>Department</th><th>Designation</th><th>Email</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.FullName</td>
+                <td>@Repo.Departments.First(x => x.DeptID == item.DeptID).DeptName</td>
+                <td>@Repo.Designations.First(x => x.DesigID == item.DesigID).DesigName</td>
+                <td>@item.Email</td>
+                <td><span class="status @(item.IsActive ? "ok" : "bad")">@(item.IsActive ? "Active" : "Inactive")</span></td>
+                <td class="text-right">
+                    <a asp-action="Details" asp-route-id="@item.EmpID">View</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <span> | </span><a asp-action="Edit" asp-route-id="@item.EmpID">Edit</a>
+                        <span> | </span><a asp-action="Deactivate" asp-route-id="@item.EmpID">Deactivate</a>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>
